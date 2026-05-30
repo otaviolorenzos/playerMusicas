@@ -1,3 +1,5 @@
+// Mockando dados
+
 let musicas = [
   {
     titulo: "Guitar solo",
@@ -19,37 +21,37 @@ let musicas = [
   },
 ];
 
-document.querySelector(".botao-pause").style.display = "none";
-
+//// Variáveis
+// Midia
 let musica = document.querySelector("audio");
-let indexMusica = 0;
 let duracaoMusica = document.querySelector(".fim");
-let imagem = document.querySelector("img");
 let nomeMusica = document.querySelector(".descricao h2");
 let nomeArtista = document.querySelector(".descricao i");
 
-renderizarMusica(indexMusica);
+// Imagens
+let imagem = document.querySelector("img");
 
+// De controle
+let indexMusica = 0;
 duracaoMusica.textContent = segundosParaMinutos(Math.floor(musica.duration));
 
-// Eventos
+//Botões
+let btnPlay = document.querySelector(".botao-play");
+let btnPause = document.querySelector(".botao-pause");
+let btnAnterior = document.querySelector(".anterior");
+let btnProxima = document.querySelector(".proxima");
 
-document.querySelector(".botao-play").addEventListener("click", tocarMusica);
-document.querySelector(".botao-pause").addEventListener("click", pausarMusica);
+//// Eventos
 musica.addEventListener("timeupdate", atualizarBarra);
 
-document.querySelector(".anterior").addEventListener("click", () => {
-  if (indexMusica > 0) {
-    indexMusica--;
-    renderizarMusica(indexMusica);
-  }
-});
-document.querySelector(".proxima").addEventListener("click", () => {
-  if ((indexMusica < musicas.length-1)) {
-    indexMusica++;
-    renderizarMusica(indexMusica);
-  }
-});
+btnPlay.addEventListener("click", tocarMusica);
+btnPause.addEventListener("click", pausarMusica);
+btnAnterior.addEventListener("click", voltarMusica);
+btnProxima.addEventListener("click", avancarMusica);
+
+//// Estado Inicial
+document.querySelector(".botao-pause").style.display = "none";
+renderizarMusica(indexMusica);
 
 // Funções
 
@@ -64,6 +66,22 @@ function renderizarMusica(index) {
       Math.floor(musica.duration),
     );
   });
+}
+
+function voltarMusica() {
+  if (indexMusica > 0) {
+    indexMusica--;
+    renderizarMusica(indexMusica);
+    zerarBarra();
+  }
+}
+
+function avancarMusica() {
+  if (indexMusica < musicas.length - 1) {
+    indexMusica++;
+    renderizarMusica(indexMusica);
+    zerarBarra();
+  }
 }
 
 function tocarMusica() {
@@ -86,6 +104,11 @@ function atualizarBarra() {
   tempoDecorrido.textContent = segundosParaMinutos(
     Math.floor(musica.currentTime),
   );
+}
+
+function zerarBarra() {
+  document.querySelector("progress").style.width = "0%";
+  document.querySelector(".inicio").textContent = "0:00";
 }
 
 function segundosParaMinutos(segundos) {
